@@ -131,7 +131,7 @@
             color: #050505;
         }
 
-        /* --- VISTA CATÁLOGO (PRENDAS SEPARADAS) --- */
+        /* --- VISTA CATÁLOGO --- */
         .catalog-selector-section {
             max-width: 1200px;
             margin: 30px auto 10px auto;
@@ -477,6 +477,7 @@
             font-size: 14px;
             line-height: 1.4;
             word-wrap: break-word;
+            white-space: pre-wrap;
         }
 
         .message.bot {
@@ -600,8 +601,8 @@
                 <div class="products-grid">
                     
                     <div class="product-card-thumb active" data-id="1" onclick="cambiarPrenda(1)">
-                        <img src="img1.jpeg" alt="Blusa Negra" class="thumb-img">
-                        <div class="thumb-title">Blusa Negra Manga Larga</div>
+                        <img src="img1.jpeg" alt="Blusa Marrón" class="thumb-img">
+                        <div class="thumb-title">Blusa Marrón Manga Larga</div>
                         <div id="thumb-price-1" class="thumb-price">S/. 15.00</div>
                     </div>
 
@@ -692,7 +693,7 @@
                 </section>
 
                 <section class="product-panel">
-                    <h1 id="product-title" class="product-title">Blusa Negra de Manga Larga - Cuello Cuadrado</h1>
+                    <h1 id="product-title" class="product-title">Blusa Marrón de Manga Larga - Cuello Cuadrado</h1>
                     <div id="product-price" class="price">S/. 15.00</div>
                     
                     <div class="divider"></div>
@@ -701,7 +702,7 @@
                     <ul class="specs-list">
                         <li><strong>Uso:</strong> <span id="spec-uso">Menos de 10</span></li>
                         <li><strong>Talla:</strong> <span id="spec-talla">S</span></li>
-                        <li><strong>Color:</strong> <span id="spec-color">Negro</span></li>
+                        <li><strong>Color:</strong> <span id="spec-color">Marrón</span></li>
                         <li><strong>Estado:</strong> <span id="spec-estado">Excelente estado</span></li>
                     </ul>
 
@@ -810,10 +811,10 @@
         // Base de datos de prendas
         const prendas = {
             1: {
-                titulo: "Blusa Negra de Manga Larga - Cuello Cuadrado",
+                titulo: "Blusa Marrón de Manga Larga - Cuello Cuadrado",
                 imagen: "img1.jpeg",
                 uso: 1, 
-                talla: "S", color: "Negro", estado: "Excelente estado",
+                talla: "S", color: "Marrón Chocolate", estado: "Excelente estado",
                 vendedor: "Luhana",
                 descripcion: "Prenda exclusiva diseñada bajo altos estándares de comodidad y durabilidad. Ajuste cómodo, textil suave y estilizado ideal para cualquier ocasión casual."
             },
@@ -937,7 +938,7 @@
             for (let id in prendas) {
                 const precioElemento = document.getElementById(`thumb-price-${id}`);
                 if (precioElemento) {
-                    precioElemento.innerText = obtenerPrecioPorUso(prenda[id]);
+                    precioElemento.innerText = obtenerPrecioPorUso(prendas[id]);
                 }
             }
             cambiarPrenda(1);
@@ -978,21 +979,17 @@
             const precio = obtenerPrecioPorUso(prenda);
             let numeroTelefono = "";
             
-            // Asignación de teléfonos solicitados
             if (prenda.vendedor.toLowerCase() === "juancho") {
-                numeroTelefono = "51933986356"; // 933986356
+                numeroTelefono = "51933986356";
             } else if (prenda.vendedor.toLowerCase() === "pedro") {
-                numeroTelefono = "51964489082"; // 964 489 082
+                numeroTelefono = "51964489082";
             } else {
-                // Número por defecto en caso de los otros vendedores de la base de datos
                 numeroTelefono = "51933986356"; 
             }
 
-            // Construir texto del mensaje codificado para la URL de WhatsApp
             const mensajeOriginal = `¡Hola ${prenda.vendedor}! Estoy interesado en adquirir tu prenda en TechNova: "${prenda.titulo}" (Talla: ${prenda.talla}, Precio: ${precio}). ¿Sigue disponible?`;
             const mensajeCodificado = encodeURIComponent(mensajeOriginal);
             
-            // Abrir API de WhatsApp
             window.open(`https://api.whatsapp.com/send?phone=${numeroTelefono}&text=${mensajeCodificado}`, '_blank');
         }
 
@@ -1035,7 +1032,6 @@
         function procesarPreguntaPrendas(mensaje) {
             const msgNormalizado = mensaje.trim().toLowerCase();
 
-            // --- CONSERVACIÓN ESTRICTA DE EASTER EGGS ---
             if (msgNormalizado === 'juancho y luhana') {
                 return "MIS PAPIS";
             }
@@ -1043,12 +1039,10 @@
                 return "ellos se aman 67 millones de veces";
             }
 
-            // Comportamiento regular del chatbot informativo
             if (msgNormalizado.includes('hola') || msgNormalizado.includes('buenas')) {
                 return "¡Hola! ¿De qué prenda te gustaría conocer el precio, uso o quién es su vendedor?";
             }
 
-            // Buscar por el nombre de un vendedor de la lista
             for (let vendedor of listaVendedores) {
                 if (msgNormalizado.includes(vendedor.toLowerCase())) {
                     let prendasDeVendedor = [];
@@ -1065,7 +1059,6 @@
                 }
             }
 
-            // Buscar por palabras clave de prendas
             let prendasEncontradas = [];
             for (let id in prendas) {
                 const p = prendas[id];
@@ -1096,7 +1089,6 @@
         }
 
         window.onload = function() {
-            // Asegura que carguen bien los elementos al arrancar
             cambiarPrenda(1);
         };
     </script>
